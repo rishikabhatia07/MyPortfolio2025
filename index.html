@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rishika Bhatia Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+        background-color: #ffffff;
+      }
+
+      .rect-772e0e {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 48px;             
+        background-color: #f3c9eb;
+        border-radius: 0;
+        box-shadow: none;
+        z-index: 1030;
+      }
+
+      .rect-772e0e .navbar {
+        height: 100%;
+        padding: 0 1rem;
+      }
+
+      .rect-772e0e .navbar-brand,
+      .rect-772e0e .nav-link {
+        font-size: 0.95rem;
+        color: #000000 !important;
+      }
+
+      .rect-772e0e .navbar-nav {
+        align-items: center;
+        height: 100%;
+      }
+
+      .portfolio-section {
+        padding: 64px 0 96px;
+        background: #fff;
+      }
+
+      .portfolio-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 48px 72px;
+        justify-items: center;
+        align-items: start;
+        padding: 0 20px;
+      }
+
+      .portfolio-item {
+        width: 260px;
+        text-align: center;
+      }
+
+      .thumb-wrapper {
+        display: inline-block;
+        width: 220px;
+        height: 220px;
+        padding: 14px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #e9d7b8 0%, #b28c5f 45%, #8b5b3a 100%);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        box-sizing: border-box;
+      }
+
+      .portfolio-thumb {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08) inset;
+      }
+
+      .portfolio-caption {
+        margin-top: 18px;
+        font-size: 15px;
+        color: #555;
+        line-height: 1.4;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .portfolio-grid .portfolio-item:nth-child(4) {
+        grid-column: 1;
+      }
+
+      .portfolio-grid .portfolio-item:nth-child(5) {
+        grid-column: 3;
+      }
+
+      .thumb-wrapper:hover {
+        transform: translateY(-8px);
+        transition: transform .18s ease;
+      }
+
+      @media (max-width: 900px) {
+        .portfolio-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 40px 48px;
+        }
+        .portfolio-grid .portfolio-item:nth-child(4),
+        .portfolio-grid .portfolio-item:nth-child(5) {
+          grid-column: auto;
+        }
+        .portfolio-item {
+          width: 220px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .portfolio-item {
+          width: 100%;
+          max-width: 320px;
+        }
+        .thumb-wrapper {
+          width: 180px;
+          height: 180px;
+          padding: 12px;
+        }
+      }
+
+      img.img-fluid {
+        width: 100vw !important;
+        height: auto;
+        display: block;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+            /* add modal styles */
+      .work-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #ffffff;  /* change this color */
+        z-index: 2000;
+        overflow: auto;
+        width: 100vw;
+        height: 100vh;
+      }
+      .work-modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .back-btn-modal {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        z-index: 2001;
+        padding: 10px 16px;
+        background: #f3c9eb;
+        border: none;
+        border-radius: 8px;
+        color: #111;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .back-btn-modal:hover {
+        background: #fff;
+      }
+
+  /* force work modal image to be full-screen (touch edges) */
+  #workModal img {
+    position: auto;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: contain;   /* change to 'contain' if you don't want any cropping */
+    margin: 0;
+    padding: 0;
+    display: block;
+    z-index: 100;       /* ensure it sits above page content */
+  }
+  .connect-section{
+  background:#fdeff0; /* light pink */
+  padding:36px 16px;
+  border-top:1px solid rgba(0,0,0,0.04);
+}
+.connect-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.connect-title{
+  font-family:"Helvetica Neue", Arial, sans-serif;
+  font-size:24px;
+  font-weight:700;
+  color:#222;
+  margin:0;
+  text-align:left;
+}
+.connect-items{
+  display:flex;
+  gap:28px;
+  align-items:center;
+}
+.connect-item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-decoration:none;
+  color:#222;
+}
+.connect-icon{
+  width:56px;
+  height:56px;
+  min-width:56px;
+  min-height:56px;
+  border-radius:10px;
+  background:#772E0E; /* maroon */
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.connect-icon svg{ width:24px; height:24px; fill:#fff; display:block; }
+.connect-text{
+  font-size:16px;
+  color:#222;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+@media (max-width:720px){
+  .connect-inner{ flex-direction:column; align-items:center; text-align:center; }
+  .connect-title{ font-size:20px; }
+  .connect-items{ flex-direction:column; gap:12px; }
+  .connect-item{ justify-content:center; }
+}
+    </style>
+  </head>
+
+  <body>
+    <div class="rect-772e0e" role="img" aria-label="Top accent bar">
+      <nav class="navbar navbar-expand-md navbar-dark bg-transparent">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Rishika Bhatia</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav" aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="topNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+               <li class="nav-item"><a class="nav-link" href="#" onclick="openWork(event, 'aboutme.jpg'); return false;">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="#connect-section">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+       <img src="Homepage.jpg" class="img-fluid" alt="Homepage screenshot">
+    <img src="Homepageskills.jpg" class="img-fluid w-100 d-block" alt="Homepage screenshot">
+
+    <section class="portfolio-section" aria-label="Selected projects">
+      <div class="container">
+        <div class="portfolio-grid" role="list">
+          <div class="portfolio-item" role="listitem">
+            <a href="#" onclick="openWork(event, 'lipbalm.jpg'); return false;" title="Lip Balm Packaging Design">
+              <span class="thumb-wrapper" aria-hidden="true">
+                <img class="portfolio-thumb" src="2.jpeg" alt="Lip Balm Packaging Design">
+              </span>
+            </a>
+            <p class="portfolio-caption">Lip Balm Packaging Design</p>
+          </div>
+
+          <div class="portfolio-item" role="listitem">
+            <a href="#" onclick="openWork(event, 'rockband.jpg'); return false;" title="Rock Band Merchandise Collection">
+              <span class="thumb-wrapper" aria-hidden="true">
+                <img class="portfolio-thumb" src="rockthumbnail.jpeg" alt="Rock Band Merchandise Collection">
+              </span>
+            </a>
+            <p class="portfolio-caption">Rock Band Merchandise<br>Collection Design</p>
+          </div>
+
+          <div class="portfolio-item" role="listitem">
+            <a href="#" onclick="openWork(event, 'starcover.jpg'); return false;" title="Kid's Book Cover Design">
+              <span class="thumb-wrapper" aria-hidden="true">
+                <img class="portfolio-thumb" src="starthumbnail.jpeg" alt="Kid's Book Cover Design">
+              </span>
+            </a>
+            <p class="portfolio-caption">Kid's Book Cover Design</p>
+          </div>
+
+          <div class="portfolio-item" role="listitem">
+            <a href="#" onclick="openWork(event, 'kidsbook.jpg'); return false;" title="Kid's Story Book Design">
+              <span class="thumb-wrapper" aria-hidden="true">
+                <img class="portfolio-thumb" src="cloudthumbnail.jpeg" alt="Kid's Story Book Design">
+              </span>
+            </a>
+            <p class="portfolio-caption">Kid's Story Book Design</p>
+          </div>
+
+          <div class="portfolio-item" role="listitem">
+            <a href="#" onclick="openWork(event, 'wine.jpg'); return false;" title="Wine Label Design">
+              <span class="thumb-wrapper" aria-hidden="true">
+                <img class="portfolio-thumb" src="winethumbnail.jpeg" alt="Wine Label Design">
+              </span>
+            </a>
+            <p class="portfolio-caption">Wine Label Design</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+      function openWork(e, imgSrc) {
+        e.preventDefault();
+        document.getElementById('workImage').src = imgSrc;
+        document.getElementById('workModal').classList.add('active');
+      }
+
+      function closeWork() {
+        document.getElementById('workModal').classList.remove('active');
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeWork();
+      });
+    </script>
+
+
+    <div class="work-modal" id="workModal">
+      <button class="back-btn-modal" onclick="closeWork()">← Back</button>
+      <img id="workImage" src="" alt="Work">
+    </div>
+
+   <section class="connect-section" id="connect-section" aria-label="Contact">
+      <div class="connect-inner">
+        <h3 class="connect-title">Let's Connect!</h3>
+        
+    <div class="connect-items">
+      <a class="connect-item" href="tel:+917738585841" aria-label="Call">
+        <span class="connect-icon" aria-hidden="true">
+          <!-- phone SVG -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.24 1.05l-2.21 2.18z"/>
+          </svg>
+        </span>
+        <span class="connect-text">+91 77385 85841</span>
+      </a>
+
+      <a class="connect-item" href="mailto:rishikabhatia00@gmail.com" aria-label="Email">
+        <span class="connect-icon" aria-hidden="true">
+          <!-- mail SVG -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </span>
+        <span class="connect-text">rishikabhatia00@gmail.com</span>
+      </a>
+    </div>
+  </div>
+</section>
+    
+  </body>
+</html>
+  
